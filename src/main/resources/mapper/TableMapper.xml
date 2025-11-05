@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.wang.dao.TableMapper">
+
+    <select id="selectFiledList" resultType="org.wang.entity.generate.TableField">
+        SELECT
+            COLUMN_NAME AS columnName,
+            DATA_TYPE AS jdbcType,
+            COLUMN_COMMENT as annotation
+        FROM
+            INFORMATION_SCHEMA.COLUMNS
+        WHERE
+            TABLE_SCHEMA = #{schema,jdbcType=VARCHAR}
+          AND TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+    </select>
+
+</mapper>
