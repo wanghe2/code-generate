@@ -2,12 +2,12 @@ package org.wang.controller.api;
 
 import freemarker.template.TemplateException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.wang.dao.UserMapper;
-import org.wang.entity.User;
-import org.wang.util.FreeMarkerUtil;
+import org.wang.entity.dto.GenerateParamDto;
+import org.wang.service.CodeGenerateService;
 
 import java.io.IOException;
 
@@ -16,16 +16,14 @@ import java.io.IOException;
 public class GeneratorController {
 
     @Autowired
-    private FreeMarkerUtil freeMarkerUtil;
-
-    @Autowired
-    private UserMapper userMapper;
+    private CodeGenerateService codeGenerateService;
 
     @GetMapping("generateController")
-    public String generateController(String domainName) throws IOException, TemplateException {
-        User user = userMapper.selectById(5);
-        System.err.println(user.getName());
-        Boolean isSuccess = freeMarkerUtil.generateCodeByType(domainName,"controller");
-        return isSuccess ? "执行成功" : "执行失败";
+    public String generateController(GenerateParamDto params) throws IOException, TemplateException {
+        if(!StringUtils.hasText(params.getTableName())){
+            return "表名称为空";
+        }
+        String isSuccess = codeGenerateService.generateCodeFile(params);
+        return isSuccess;
     }
 }

@@ -4,18 +4,16 @@ import com.zaxxer.hikari.HikariDataSource;
 import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 import org.wang.dao.TableMapper;
 import org.wang.entity.generate.DataTable;
 import org.wang.entity.generate.TableField;
-import org.wang.util.StringUtil;
 
 import javax.sql.DataSource;
 import java.util.List;
 
 @Component
-public class TableParseHandler {
-
-    private String basePackage = "org.wang.";
+public class DataTableHandler {
 
     @Autowired
     private DataSource dataSource;
@@ -29,19 +27,18 @@ public class TableParseHandler {
      * @param entityName
      * @return
      */
-    public DataTable getTableInfo(String tableName,String entityName,String folderName){
-
-        HikariDataSource dataSource1 = null;
-        dataSource1.getSchema();
-
-
+    public DataTable parseTableInfo(String tableName,String entityName){
+        List<TableField> fieldList = getFeildList(tableName);
+        if(CollectionUtils.isEmpty(fieldList)){
+            return null;
+        }
         //组装信息
         DataTable table = new DataTable();
         table.setTableName(tableName);
+        //实体信息
         table.setEntityName(entityName);
-        table.setEntityFullName(basePackage + folderName + "." + entityName);
-
-
+        //字段信息
+        table.setFieldList(fieldList);
         return table;
     }
 
@@ -54,11 +51,16 @@ public class TableParseHandler {
     private List<TableField> getFeildList(String tableName){
         String schema = "";
         if(dataSource instanceof HikariDataSource hikariDataSource){
-            schema = hikariDataSource.getSchema();
+            schema = getDatabaseName(hikariDataSource.getJdbcUrl());
         }
         List<TableField> fieldList = tableMapper.selectFiledList(schema,tableName);
-        fieldList.forEach(a-> a.mappingProperty());
         return fieldList;
+    }
+
+    private String getDatabaseName(String jdbcUrl){
+        jdbcUrl = jdbcUrl.split("\\?")[0];
+        String databaseName = jdbcUrl.substring(jdbcUrl.lastIndexOf('/') + 1);
+        return databaseName;
     }
 
 

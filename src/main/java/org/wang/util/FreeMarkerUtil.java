@@ -4,28 +4,30 @@ import freemarker.template.Configuration;
 import freemarker.template.Template;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.wang.constant.TemplateTypeEnum;
+import org.wang.entity.generate.DataTable;
+import org.wang.util.adapter.GeneratorAdapter;
+import org.wang.util.adapter.IGenerator;
 
-import java.io.File;
 import java.io.FileWriter;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @Component
 public class FreeMarkerUtil {
 
-    private List<String> templateTypes = Arrays.asList("controller","service","serviceImpl","dao","entity","mapper");
-
     @Autowired
     private Configuration configuration;
 
+    @Autowired
+    private GeneratorAdapter generatorAdapter;
+
     public Template getTemplate(String templateType){
-        if(!templateTypes.contains(templateType)){
+        String templatePath = generatorAdapter.getTemplateFilePath(templateType);
+        if(templatePath == null){
             return null;
         }
         try {
-            Template template = configuration.getTemplate("/sample/" + templateType + ".ftl");
+            Template template = configuration.getTemplate(templatePath);
             return template;
         }catch (Exception e){
             e.printStackTrace();
@@ -38,14 +40,14 @@ public class FreeMarkerUtil {
      * @param templateType
      * @return
      */
-    public Boolean generateCodeByType(String instanceName, String templateType){
+    public Boolean generateCodeByType(DataTable table, String templateType){
         Template template = getTemplate(templateType);
         if(template == null){
             return false;
         }
-        String outFile = getOutFilePath() + "/" + instanceName + getFileSuffix(templateType);
+        String outFile = generatorAdapter.getOutFilePath(table,templateType);
         try(FileWriter fileWriter = new FileWriter(outFile)){
-            Map<String,Object> dataModel = getDataModel(instanceName,templateType);
+            Map<String,Object> dataModel = getDataModel(table,templateType);
             template.process(dataModel,fileWriter);
             return true;
         }catch (Exception e){
@@ -54,38 +56,16 @@ public class FreeMarkerUtil {
         }
     }
 
-    /**
-     * 生成文件的存放路径
-     * @return
-     */
-    private String getOutFilePath(){
-        String currentRelativePath = System.getProperty("user.dir");
-        File folder = new File(currentRelativePath + "/outFile");
-        if(!folder.exists()){
-            folder.mkdir();
-        }
-        return folder.getAbsolutePath();
-    }
-
-    /**
-     * 根据类型生成对应的文件后缀
-     * @param templateType
-     * @return
-     */
-    private String getFileSuffix(String templateType){
-        String suffix = StringUtil.capitalizeInitial(templateType) + ".java";
-        return suffix;
-    }
 
     /**
      * 根据类型去填充对应的数据模型
-     * @param instanceName
+     * @param table
      * @param templateType
      * @return
      */
-    private Map<String,Object> getDataModel(String instanceName,String templateType){
-        Map<String,Object> model = new HashMap<>();
-        model.put("name",instanceName);
+    private Map<String,Object> getDataModel(DataTable table,String templateType){
+        IGenerator generator = generatorAdapter.getGeneratorByType(templateType);
+        Map<String,Object> model = generator.getDataModel(table);
         return model;
     }
 }

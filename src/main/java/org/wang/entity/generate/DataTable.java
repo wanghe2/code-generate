@@ -11,9 +11,12 @@ public class DataTable {
 
     private String entityName;
 
-    private String entityFullName;
-
     List<TableField> fieldList;
 
-    private Boolean isDisplayAnnotations;
+    private Boolean isDisplayAnnotations = true;
+
+    private String basePackage;
+
+    //扩展信息 ,生成文件所在文件夹
+    private String baseFolder;
 }

@@ -25,10 +25,10 @@ public class GenerateParamDto {
         }
         String validTableName = tableName;
         if(tableName.indexOf("t_") == 0){
-            validTableName.substring(2);
+            validTableName = tableName.substring(2);
         }
         String entityName = StringUtil.toCamelCase(validTableName);
-        return entityName;
+        return StringUtil.capitalizeInitial(entityName);
     }
 
     public String getFolderNameNotNull(){
