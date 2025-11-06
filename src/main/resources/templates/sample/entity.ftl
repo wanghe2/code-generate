@@ -24,5 +24,4 @@ public class ${entityName} {
     private ${field.propertyType} ${field.propertyName};
 
 </#list>
-
 }

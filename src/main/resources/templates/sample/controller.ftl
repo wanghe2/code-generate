@@ -1,7 +1,7 @@
 package ${rootPath}.controller.${baseFolder};
 
 import com.github.pagehelper.PageInfo;
-import org.wang.entity.ResultsVo;
+import ${rootPath}.entity.ResultsVo;
 
 import ${rootPath}.entity.${baseFolder}.${entityName};
 import ${rootPath}.entity.${baseFolder}.dto.${entityName}Dto;

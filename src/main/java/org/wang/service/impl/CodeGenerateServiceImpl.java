@@ -2,7 +2,6 @@ package org.wang.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.wang.constant.TemplateTypeEnum;
 import org.wang.entity.dto.GenerateParamDto;
 import org.wang.entity.generate.DataTable;
 import org.wang.entity.generate.TableField;
@@ -29,7 +28,7 @@ public class CodeGenerateServiceImpl implements CodeGenerateService {
         }
         mappingEntityByTable(table,dto);
         Boolean isSuccess = true;
-        List<String> templateTypes = Arrays.asList("controller","entity","dto");
+        List<String> templateTypes = Arrays.asList("controller","entity","dto","service");
         for(String templateType : templateTypes) {
             Boolean res = freeMarkerUtil.generateCodeByType(table, templateType);
             if(!res){
