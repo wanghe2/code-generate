@@ -19,6 +19,9 @@ public class GenerateParamDto {
     //文件夹名称(通常按业务命名)，不填则默认
     private String folderName;
 
+    //项目编码 ，针对不同项目的包路径做处理
+    private String projectCode;
+
     public String getEntityNameNotNull(){
         if(StringUtils.hasText(entityName)){
             return entityName;

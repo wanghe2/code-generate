@@ -1,11 +1,11 @@
-package ${rootPath}.controller.${baseFolder};
+package ${projectConfig.rootPackagePath}.controller.${baseFolder};
 
 import com.github.pagehelper.PageInfo;
-import ${rootPath}.entity.ResultsVo;
+import ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${projectConfig.resultVoPath};
 
-import ${rootPath}.entity.${baseFolder}.${entityName};
-import ${rootPath}.entity.${baseFolder}.dto.${entityName}Dto;
-import ${rootPath}.service.${baseFolder}.${entityName}Service;
+import ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${baseFolder}.${entityName};
+import ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${baseFolder}.dto.${entityName}Dto;
+import ${projectConfig.rootPackagePath}.service.${baseFolder}.${entityName}Service;
 
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,39 +32,39 @@ public class ${entityName}Controller {
 
     @ApiOperation("列表")
     @GetMapping("list")
-    public ResultsVo<PageInfo<${entityName}>> getList(${entityName}Dto dto){
+    public ${projectConfig.resultVoName}<PageInfo<${entityName}>> getList(${entityName}Dto dto){
         PageInfo<${entityName}> pageData = ${instanceName}Service.getList(dto);
-        return ResultsVo.ok(pageData);
+        return ${projectConfig.resultVoName}.ok(pageData);
     }
 
     @ApiOperation("保存")
     @PostMapping("save")
-    public ResultsVo<?> save(${entityName} ${instanceName}){
+    public ${projectConfig.resultVoName}<?> save(${entityName} ${instanceName}){
         //wh-todo
-        ResultsVo<?> res = ${instanceName}Service.save(${instanceName});
+        ${projectConfig.resultVoName}<?> res = ${instanceName}Service.save(${instanceName});
         return res;
     }
 
     @ApiOperation("更新状态")
     @PostMapping("updateStatus")
-    public ResultsVo<?> updateStatus(${entityName} ${instanceName}){
+    public ${projectConfig.resultVoName}<?> updateStatus(${entityName} ${instanceName}){
         Assert.notNull(${instanceName}.getId(),"id为空");
-        ResultsVo<?> res = ${instanceName}Service.updateStatus(${instanceName});
+        ${projectConfig.resultVoName}<?> res = ${instanceName}Service.updateStatus(${instanceName});
         return res;
     }
 
     @ApiOperation("删除")
     @PostMapping("deleteById")
-    public ResultsVo<?> deleteById(Integer id){
-        ResultsVo<?> res = ${instanceName}Service.deleteById(id);
+    public ${projectConfig.resultVoName}<?> deleteById(Integer id){
+        ${projectConfig.resultVoName}<?> res = ${instanceName}Service.deleteById(id);
         return res;
     }
 
     @ApiOperation("根据id获取信息")
     @GetMapping("info")
-    public ResultsVo<${entityName}> queryById(Integer id){
+    public ${projectConfig.resultVoName}<${entityName}> queryById(Integer id){
         ${entityName} ${instanceName} = ${instanceName}Service.queryById(id);
-        return ResultsVo.ok(${instanceName});
+        return ${projectConfig.resultVoName}.ok(${instanceName});
     }
 
 }

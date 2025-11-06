@@ -1,13 +1,13 @@
 package org.wang.util.adapter;
 
 import org.springframework.stereotype.Component;
+import org.wang.constant.ProjectConfigEnum;
 import org.wang.constant.TemplateTypeEnum;
 import org.wang.entity.generate.DataTable;
 import org.wang.entity.generate.TableField;
 import org.wang.util.StringUtil;
 
 import java.io.File;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashMap;
@@ -61,8 +61,10 @@ public class GeneratorAdapter {
      * @param dataTable
      * @return
      */
-    public Map<String,Object> getDataModel(DataTable dataTable){
+    public Map<String,Object> getDataModel(DataTable dataTable,ProjectConfigEnum projectConfigEnum){
         Map<String,Object> dataModel = new HashMap<>();
+        //项目配置
+        dataModel.put("projectConfig",projectConfigEnum);
         //根路径
         dataModel.put("rootPath",rootPackage);
         //业务路径

@@ -1,15 +1,15 @@
-package ${rootPath}.service.${baseFolder};
+package ${projectConfig.rootPackagePath}.service.${baseFolder};
 
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 
-import ${rootPath}.entity.ResultsVo;
-import ${rootPath}.entity.${baseFolder}.${entityName};
-import ${rootPath}.entity.${baseFolder}.dto.${entityName}Dto;
-import ${rootPath}.service.${baseFolder}.${entityName}Service;
-import ${rootPath}.dao.${baseFolder}.${entityName}Mapper;
+import ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${projectConfig.resultVoPath};
+import ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${baseFolder}.${entityName};
+import ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${baseFolder}.dto.${entityName}Dto;
+import ${projectConfig.rootPackagePath}.service.${baseFolder}.${entityName}Service;
+import ${projectConfig.rootPackagePath}.dao.${baseFolder}.${entityName}Mapper;
 
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
@@ -35,39 +35,39 @@ public class ${entityName}ServiceImpl implements ${entityName}Service  {
     }
 
     @Override
-    public ResultsVo<?> save(${entityName} ${instanceName}){
+    public ${projectConfig.resultVoName}<?> save(${entityName} ${instanceName}){
         if(${instanceName}.getId() != null){
             return update(${instanceName});
         }
         //wh-todo
         ${instanceName}Mapper.insert(${instanceName});
-        return ResultsVo.success();
+        return ${projectConfig.resultVoName}.success();
     }
 
-    private ResultsVo<?> update(${entityName} ${instanceName}) {
+    private ${projectConfig.resultVoName}<?> update(${entityName} ${instanceName}) {
         ${entityName} ${instanceName}Db = queryById(${instanceName}.getId());
         Assert.notNull(${instanceName}Db,"数据不存在");
         //wh-todo
         ${instanceName}Mapper.updateById(${instanceName});
-        return ResultsVo.success();
+        return ${projectConfig.resultVoName}.success();
     }
 
     @Override
-    public ResultsVo<?> updateStatus(${entityName} ${instanceName}){
+    public ${projectConfig.resultVoName}<?> updateStatus(${entityName} ${instanceName}){
         ${entityName} ${instanceName}Db = queryById(${instanceName}.getId());
         Assert.notNull(${instanceName}Db,"数据不存在");
         //wh-todo
         ${instanceName}Mapper.updateById(${instanceName});
-        return ResultsVo.success();
+        return ${projectConfig.resultVoName}.success();
     }
 
     @Override
-    public ResultsVo<?> deleteById(Integer id){
+    public ${projectConfig.resultVoName}<?> deleteById(Integer id){
         ${entityName} ${instanceName}Db = queryById(id);
         Assert.notNull(${instanceName}Db,"数据不存在");
         //wh-todo 逻辑删除或物理删除
         ${instanceName}Mapper.deleteById(id);
-        return ResultsVo.success();
+        return ${projectConfig.resultVoName}.success();
     }
 
     @Override

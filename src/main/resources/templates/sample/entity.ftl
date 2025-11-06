@@ -1,4 +1,4 @@
-package ${rootPath}.entity.${baseFolder};
+package ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${baseFolder};
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;

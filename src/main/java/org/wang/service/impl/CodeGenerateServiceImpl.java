@@ -2,6 +2,7 @@ package org.wang.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.wang.constant.ProjectConfigEnum;
 import org.wang.constant.TemplateTypeEnum;
 import org.wang.entity.generate.dto.GenerateParamDto;
 import org.wang.entity.generate.DataTable;
@@ -28,8 +29,10 @@ public class CodeGenerateServiceImpl implements CodeGenerateService {
         }
         mappingEntityByTable(table,dto);
         Boolean isSuccess = true;
+        //查询项目配置
+        ProjectConfigEnum projectConfig = ProjectConfigEnum.getByProjectCode(dto.getProjectCode());
         for(TemplateTypeEnum templateType : TemplateTypeEnum.values()) {
-            Boolean res = freeMarkerUtil.generateCodeByType(table, templateType.name());
+            Boolean res = freeMarkerUtil.generateCodeByType(table, templateType.name(),projectConfig);
             if(!res){
                 isSuccess = false;
             }

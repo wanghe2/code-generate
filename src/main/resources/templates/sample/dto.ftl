@@ -1,7 +1,7 @@
-package ${rootPath}.entity.${baseFolder}.dto;
+package ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${baseFolder}.dto;
 
 import lombok.Data;
-import org.wang.entity.PageDto;
+import ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.PageDto;
 
 @Data
 public class ${entityName}Dto extends PageDto {

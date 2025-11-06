@@ -4,6 +4,7 @@ import freemarker.template.Configuration;
 import freemarker.template.Template;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.wang.constant.ProjectConfigEnum;
 import org.wang.entity.generate.DataTable;
 import org.wang.util.adapter.GeneratorAdapter;
 
@@ -36,16 +37,17 @@ public class FreeMarkerUtil {
     /**
      * 根据类型去生成代码文件
      * @param templateType
+     * @param projectConfig
      * @return
      */
-    public Boolean generateCodeByType(DataTable table, String templateType){
+    public Boolean generateCodeByType(DataTable table, String templateType, ProjectConfigEnum projectConfig){
         Template template = getTemplate(templateType);
         if(template == null){
             return false;
         }
         String outFile = generatorAdapter.getOutFilePath(table,templateType);
         try(FileWriter fileWriter = new FileWriter(outFile)){
-            Map<String,Object> dataModel = getDataModel(table);
+            Map<String,Object> dataModel = getDataModel(table,projectConfig);
             template.process(dataModel,fileWriter);
             return true;
         }catch (Exception e){
@@ -58,10 +60,11 @@ public class FreeMarkerUtil {
     /**
      * 根据类型去填充对应的数据模型
      * @param table
+     * @param projectConfig
      * @return
      */
-    private Map<String,Object> getDataModel(DataTable table){
-        Map<String,Object> model = generatorAdapter.getDataModel(table);
+    private Map<String,Object> getDataModel(DataTable table,ProjectConfigEnum projectConfig){
+        Map<String,Object> model = generatorAdapter.getDataModel(table,projectConfig);
         return model;
     }
 }

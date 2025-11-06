@@ -1,20 +1,20 @@
-package ${rootPath}.service.${baseFolder};
+package ${projectConfig.rootPackagePath}.service.${baseFolder};
 
 import com.github.pagehelper.PageInfo;
 
-import ${rootPath}.entity.ResultsVo;
-import ${rootPath}.entity.${baseFolder}.${entityName};
-import ${rootPath}.entity.${baseFolder}.dto.${entityName}Dto;
+import ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${projectConfig.resultVoPath};
+import ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${baseFolder}.${entityName};
+import ${projectConfig.rootPackagePath}.${projectConfig.entityPath}.${baseFolder}.dto.${entityName}Dto;
 
 public interface ${entityName}Service {
 
     PageInfo<${entityName}> getList(${entityName}Dto dto);
 
-    ResultsVo<?> save(${entityName} ${instanceName});
+    ${projectConfig.resultVoName}<?> save(${entityName} ${instanceName});
 
-    ResultsVo<?> updateStatus(${entityName} ${instanceName});
+    ${projectConfig.resultVoName}<?> updateStatus(${entityName} ${instanceName});
 
-    ResultsVo<?> deleteById(Integer id);
+    ${projectConfig.resultVoName}<?> deleteById(Integer id);
 
     ${entityName} queryById(Integer id);
 
