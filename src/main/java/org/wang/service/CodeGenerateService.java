@@ -1,6 +1,6 @@
 package org.wang.service;
 
-import org.wang.entity.dto.GenerateParamDto;
+import org.wang.entity.generate.dto.GenerateParamDto;
 
 public interface CodeGenerateService {
 

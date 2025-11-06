@@ -3,14 +3,13 @@ package org.wang.service.impl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.wang.constant.TemplateTypeEnum;
-import org.wang.entity.dto.GenerateParamDto;
+import org.wang.entity.generate.dto.GenerateParamDto;
 import org.wang.entity.generate.DataTable;
 import org.wang.entity.generate.TableField;
 import org.wang.service.CodeGenerateService;
 import org.wang.service.DataTableHandler;
 import org.wang.util.FreeMarkerUtil;
 
-import java.util.Arrays;
 import java.util.List;
 
 @Service

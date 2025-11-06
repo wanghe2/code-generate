@@ -1,4 +1,4 @@
-package org.wang.entity.dto;
+package org.wang.entity.generate.dto;
 
 import lombok.Data;
 import org.springframework.util.StringUtils;

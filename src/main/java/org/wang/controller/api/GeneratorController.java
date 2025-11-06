@@ -6,7 +6,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.wang.entity.dto.GenerateParamDto;
+import org.wang.entity.generate.dto.GenerateParamDto;
 import org.wang.service.CodeGenerateService;
 
 import java.io.IOException;
@@ -19,7 +19,7 @@ public class GeneratorController {
     private CodeGenerateService codeGenerateService;
 
     @GetMapping("generateController")
-    public String generateController(GenerateParamDto params) throws IOException, TemplateException {
+    public String generateController(GenerateParamDto params){
         if(!StringUtils.hasText(params.getTableName())){
             return "表名称为空";
         }
