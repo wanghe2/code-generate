@@ -61,15 +61,12 @@ public class GeneratorAdapter {
      * @param dataTable
      * @return
      */
-    public Map<String,Object> getDataModel(DataTable dataTable,String templateType){
+    public Map<String,Object> getDataModel(DataTable dataTable){
         Map<String,Object> dataModel = new HashMap<>();
-        TemplateTypeEnum typeEnum = TemplateTypeEnum.getByType(templateType);
         //根路径
         dataModel.put("rootPath",rootPackage);
         //业务路径
         dataModel.put("baseFolder",dataTable.getBaseFolder());
-        //模板类型
-        dataModel.put("templateType",typeEnum);
         //表名
         dataModel.put("tableName",dataTable.getTableName());
         //实体名

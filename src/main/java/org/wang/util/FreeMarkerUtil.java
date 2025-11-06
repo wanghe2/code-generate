@@ -45,7 +45,7 @@ public class FreeMarkerUtil {
         }
         String outFile = generatorAdapter.getOutFilePath(table,templateType);
         try(FileWriter fileWriter = new FileWriter(outFile)){
-            Map<String,Object> dataModel = getDataModel(table,templateType);
+            Map<String,Object> dataModel = getDataModel(table);
             template.process(dataModel,fileWriter);
             return true;
         }catch (Exception e){
@@ -58,11 +58,10 @@ public class FreeMarkerUtil {
     /**
      * 根据类型去填充对应的数据模型
      * @param table
-     * @param templateType
      * @return
      */
-    private Map<String,Object> getDataModel(DataTable table,String templateType){
-        Map<String,Object> model = generatorAdapter.getDataModel(table,templateType);
+    private Map<String,Object> getDataModel(DataTable table){
+        Map<String,Object> model = generatorAdapter.getDataModel(table);
         return model;
     }
 }

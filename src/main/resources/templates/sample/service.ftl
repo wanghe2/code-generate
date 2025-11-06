@@ -16,6 +16,6 @@ public interface ${entityName}Service {
 
     ResultsVo<?> deleteById(Integer id);
 
-    ResultsVo<${entityName}> queryById(Integer id);
+    ${entityName} queryById(Integer id);
 
 }

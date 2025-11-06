@@ -28,7 +28,7 @@ public class CodeGenerateServiceImpl implements CodeGenerateService {
         }
         mappingEntityByTable(table,dto);
         Boolean isSuccess = true;
-        List<String> templateTypes = Arrays.asList("controller","entity","dto","service");
+        List<String> templateTypes = Arrays.asList("controller","entity","dto","service","serviceImpl");
         for(String templateType : templateTypes) {
             Boolean res = freeMarkerUtil.generateCodeByType(table, templateType);
             if(!res){
