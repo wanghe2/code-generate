@@ -1,9 +1,9 @@
-package ${basePath}.${templateType.packageFolder};
+package ${rootPath}.entity.${baseFolder}.dto;
 
 import lombok.Data;
 import org.wang.entity.PageDto;
 
 @Data
-public class UserDto extends PageDto {
+public class ${entityName}Dto extends PageDto {
 
 }

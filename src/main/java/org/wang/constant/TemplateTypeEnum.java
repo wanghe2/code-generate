@@ -6,7 +6,7 @@ public enum TemplateTypeEnum {
 
     service("Service","service",".java"),
 
-    serviceImpl("ServiceImpl","service.impl",".java"),
+    serviceImpl("ServiceImpl","service/impl",".java"),
 
     dao("Mapper","dao",".java"),
 
@@ -14,11 +14,11 @@ public enum TemplateTypeEnum {
 
     xmlMapper("Mapper","dao",".xml"),
 
-    dto("Dto","entity.dto",".java");
+    dto("Dto","entity/dto",".java");
 
-    TemplateTypeEnum(String fileSuffix,String packageFolder,String fileType){
+    TemplateTypeEnum(String fileSuffix,String fileFolder,String fileType){
         this.fileSuffix = fileSuffix;
-        this.packageFolder = packageFolder;
+        this.fileFolder = fileFolder;
         this.fileType = fileType;
     }
 
@@ -26,13 +26,13 @@ public enum TemplateTypeEnum {
         return fileSuffix;
     }
 
-    public String getPackageFolder() {
-        return packageFolder;
+    public String getFileFolder() {
+        return fileFolder;
     }
 
     private String fileSuffix;
 
-    private String packageFolder;
+    private String fileFolder;
 
     public String getFileType() {
         return fileType;

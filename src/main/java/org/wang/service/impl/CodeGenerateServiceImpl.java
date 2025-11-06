@@ -10,6 +10,7 @@ import org.wang.service.CodeGenerateService;
 import org.wang.service.DataTableHandler;
 import org.wang.util.FreeMarkerUtil;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Service
@@ -27,7 +28,14 @@ public class CodeGenerateServiceImpl implements CodeGenerateService {
             return "执行失败：未查询到数据表";
         }
         mappingEntityByTable(table,dto);
-        Boolean isSuccess = freeMarkerUtil.generateCodeByType(table,TemplateTypeEnum.dto.name());
+        Boolean isSuccess = true;
+        List<String> templateTypes = Arrays.asList("controller","entity","dto");
+        for(String templateType : templateTypes) {
+            Boolean res = freeMarkerUtil.generateCodeByType(table, templateType);
+            if(!res){
+                isSuccess = false;
+            }
+        }
         return isSuccess? "执行成功" : "执行失败";
     }
 

@@ -20,7 +20,7 @@ public class GeneratorAdapter {
 
     private static String templateFileBasePath = "/sample/";
 
-    private String rootPackage = "org.wang.";
+    private String rootPackage = "org.wang";
 
     /**
      * 获取模版文件的路径 ，在resources/templates/sample下
@@ -44,7 +44,7 @@ public class GeneratorAdapter {
         //指定路径 ，根据业务划分
         Path baseFolder = Paths.get(currentRelativePath,"outFile", table.getBaseFolder());
         //具体文件夹路径
-        String detailFolder = baseFolder + "/" + typeEnum.getPackageFolder().replace(".","/");
+        String detailFolder = baseFolder + "/" + typeEnum.getFileFolder();
         File folderFile = new File(detailFolder);
         if(!folderFile.exists()){
             //逐层创建
@@ -64,16 +64,18 @@ public class GeneratorAdapter {
     public Map<String,Object> getDataModel(DataTable dataTable,String templateType){
         Map<String,Object> dataModel = new HashMap<>();
         TemplateTypeEnum typeEnum = TemplateTypeEnum.getByType(templateType);
-        //基础路径
-        dataModel.put("basePath",rootPackage + dataTable.getBaseFolder());
+        //根路径
+        dataModel.put("rootPath",rootPackage);
+        //业务路径
+        dataModel.put("baseFolder",dataTable.getBaseFolder());
         //模板类型
         dataModel.put("templateType",typeEnum);
         //表名
         dataModel.put("tableName",dataTable.getTableName());
         //实体名
         dataModel.put("entityName",dataTable.getEntityName());
-        //class名称
-        dataModel.put("className",dataTable.getEntityName() + typeEnum.getFileSuffix());
+        //实例名 (实体名首字母小写)
+        dataModel.put("instanceName",StringUtil.lowerCaseInitial(dataTable.getEntityName()));
         //字段列表
         dataModel.put("fieldList",dataTable.getFieldList());
         //字段对应的类全路径
