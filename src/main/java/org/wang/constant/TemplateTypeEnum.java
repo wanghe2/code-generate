@@ -2,25 +2,48 @@ package org.wang.constant;
 
 public enum TemplateTypeEnum {
 
-    controller,
+    controller("Controller",".controller"),
 
-    service,
-    serviceImpl,
+    service("Service",".service"),
 
-    dao,
+    serviceImpl("ServiceImpl",".service.impl"),
 
-    entity ,
+    dao("Mapper",".dao"),
 
-    mapper;
+    entity ("",".entity"),
 
-    public static Boolean isValid(String type){
+    xmlMapper("Mapper",".dao");
+
+    TemplateTypeEnum(String fileSuffix,String packageFolder){
+        this.fileSuffix = fileSuffix;
+        this.packageFolder = packageFolder;
+    }
+
+    public String getFileSuffix() {
+        return fileSuffix;
+    }
+
+    public String getPackageFolder() {
+        return packageFolder;
+    }
+
+    private String fileSuffix;
+
+    private String packageFolder;
+
+    public static TemplateTypeEnum getByType(String type){
         TemplateTypeEnum[] enums = TemplateTypeEnum.values();
         for(TemplateTypeEnum typeEnum : enums){
             if(typeEnum.name().equals(type)){
-                return true;
+                return typeEnum;
             }
         }
-        return false;
+        return null;
+    }
+
+    public static Boolean isValid(String type){
+        TemplateTypeEnum typeEnum = getByType(type);
+        return typeEnum != null;
     }
 
 }

@@ -15,8 +15,6 @@ public class DataTable {
 
     private Boolean isDisplayAnnotations = true;
 
-    private String basePackage;
-
     //扩展信息 ,生成文件所在文件夹
     private String baseFolder;
 }

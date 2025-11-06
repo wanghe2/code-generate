@@ -4,10 +4,8 @@ import freemarker.template.Configuration;
 import freemarker.template.Template;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.wang.constant.TemplateTypeEnum;
 import org.wang.entity.generate.DataTable;
 import org.wang.util.adapter.GeneratorAdapter;
-import org.wang.util.adapter.IGenerator;
 
 import java.io.FileWriter;
 import java.util.Map;
@@ -64,8 +62,7 @@ public class FreeMarkerUtil {
      * @return
      */
     private Map<String,Object> getDataModel(DataTable table,String templateType){
-        IGenerator generator = generatorAdapter.getGeneratorByType(templateType);
-        Map<String,Object> model = generator.getDataModel(table);
+        Map<String,Object> model = generatorAdapter.getDataModel(table,templateType);
         return model;
     }
 }

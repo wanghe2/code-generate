@@ -14,8 +14,6 @@ import java.util.List;
 @Service
 public class CodeGenerateServiceImpl implements CodeGenerateService {
 
-    private String basePackage = "org.wang.";
-
     @Autowired
     private DataTableHandler dataTableHandler;
 
@@ -42,8 +40,6 @@ public class CodeGenerateServiceImpl implements CodeGenerateService {
         table.setEntityName(dto.getEntityNameNotNull());
         //设置存放文件夹
         table.setBaseFolder(dto.getFolderNameNotNull());
-        //设置包的基础路径
-        table.setBasePackage(basePackage + dto.getFolderNameNotNull());
         //将对应的字段映射成实体属性
         List<TableField> fieldList = table.getFieldList();
         fieldList.forEach(a-> a.mappingProperty());
