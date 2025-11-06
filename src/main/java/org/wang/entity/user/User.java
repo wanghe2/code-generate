@@ -1,4 +1,4 @@
-package org.wang.entity;
+package org.wang.entity.user;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;

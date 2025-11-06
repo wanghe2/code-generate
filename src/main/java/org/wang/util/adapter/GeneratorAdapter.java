@@ -7,6 +7,9 @@ import org.wang.entity.generate.TableField;
 import org.wang.util.StringUtil;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -35,36 +38,22 @@ public class GeneratorAdapter {
      * @return
      */
     public String getOutFilePath(DataTable table, String templateType) {
-        String currentRelativePath = System.getProperty("user.dir");
-        //存放文件的根目录
-        File rootFolder = new File(currentRelativePath + "/outFile");
-        if(!rootFolder.exists()){
-            rootFolder.mkdir();
-        }
-        //根目录下的指定目录 ，按业务划分
-        File baseFolder= new File(rootFolder.getAbsolutePath() + "/" + table.getBaseFolder());
-        if(!baseFolder.exists()){
-            baseFolder.mkdir();
-        }
-        //具体文件的目录 ，根据文件的类型划分
-        File detailFolder = new File(baseFolder.getAbsolutePath() + "/" + templateType);
-        if(!detailFolder.exists()){
-            detailFolder.mkdir();
-        }
-        String path = detailFolder.getAbsolutePath() + "/"
-               + table.getEntityName() + getFileSuffix(templateType);
-       return path;
-    }
-
-    /**
-     * 根据类型生成对应的文件后缀
-     * @param templateType
-     * @return
-     */
-    private String getFileSuffix(String templateType){
         TemplateTypeEnum typeEnum = TemplateTypeEnum.getByType(templateType);
-        String suffix = typeEnum.getFileSuffix() + ".java";
-        return suffix;
+        //项目所在根路径
+        String currentRelativePath = System.getProperty("user.dir");
+        //指定路径 ，根据业务划分
+        Path baseFolder = Paths.get(currentRelativePath,"outFile", table.getBaseFolder());
+        //具体文件夹路径
+        String detailFolder = baseFolder + "/" + typeEnum.getPackageFolder().replace(".","/");
+        File folderFile = new File(detailFolder);
+        if(!folderFile.exists()){
+            //逐层创建
+            folderFile.mkdirs();
+        }
+        //具体文件
+        String path = detailFolder + "/" + table.getEntityName() +
+                typeEnum.getFileSuffix() + typeEnum.getFileType();
+        return path;
     }
 
     /**
@@ -75,13 +64,16 @@ public class GeneratorAdapter {
     public Map<String,Object> getDataModel(DataTable dataTable,String templateType){
         Map<String,Object> dataModel = new HashMap<>();
         TemplateTypeEnum typeEnum = TemplateTypeEnum.getByType(templateType);
-        //包路径
-        String packagePath = rootPackage + dataTable.getBaseFolder() + typeEnum.getPackageFolder();
-        dataModel.put("packagePath",packagePath);
+        //基础路径
+        dataModel.put("basePath",rootPackage + dataTable.getBaseFolder());
+        //模板类型
+        dataModel.put("templateType",typeEnum);
         //表名
         dataModel.put("tableName",dataTable.getTableName());
         //实体名
         dataModel.put("entityName",dataTable.getEntityName());
+        //class名称
+        dataModel.put("className",dataTable.getEntityName() + typeEnum.getFileSuffix());
         //字段列表
         dataModel.put("fieldList",dataTable.getFieldList());
         //字段对应的类全路径

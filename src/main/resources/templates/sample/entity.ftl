@@ -1,4 +1,4 @@
-package ${packagePath};
+package ${basePath}.${templateType.packageFolder};
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;

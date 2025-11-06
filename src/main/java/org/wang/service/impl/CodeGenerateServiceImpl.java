@@ -2,6 +2,7 @@ package org.wang.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.wang.constant.TemplateTypeEnum;
 import org.wang.entity.dto.GenerateParamDto;
 import org.wang.entity.generate.DataTable;
 import org.wang.entity.generate.TableField;
@@ -26,7 +27,7 @@ public class CodeGenerateServiceImpl implements CodeGenerateService {
             return "执行失败：未查询到数据表";
         }
         mappingEntityByTable(table,dto);
-        Boolean isSuccess = freeMarkerUtil.generateCodeByType(table,"entity");
+        Boolean isSuccess = freeMarkerUtil.generateCodeByType(table,TemplateTypeEnum.dto.name());
         return isSuccess? "执行成功" : "执行失败";
     }
 
