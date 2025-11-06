@@ -12,7 +12,7 @@ public enum TemplateTypeEnum {
 
     entity ("","entity",".java"),
 
-    xmlMapper("Mapper","mapper",".xml"),
+    mapper("Mapper","mapper",".xml"),
 
     dto("Dto","entity/dto",".java");
 
