@@ -40,10 +40,8 @@ public class ${entityName}Controller {
     @ApiOperation("保存")
     @PostMapping("save")
     public ResultsVo<?> save(${entityName} ${instanceName}){
-        if(${instanceName}.getId() == null){
-            ${instanceName}.setCreateUser((String) request.getAttribute("username"));
-        }
-        ResultsVo<?> res = articleService.save(article);
+        //wh-todo
+        ResultsVo<?> res = ${instanceName}Service.save(${instanceName});
         return res;
     }
 

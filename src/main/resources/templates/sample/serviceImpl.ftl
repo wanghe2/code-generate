@@ -25,7 +25,7 @@ public class ${entityName}ServiceImpl implements ${entityName}Service  {
     @Resource
     private ${entityName}Mapper ${instanceName}Mapper;
 
-    PageInfo<${entityName}> getList(${entityName}Dto dto){
+    public PageInfo<${entityName}> getList(${entityName}Dto dto){
         PageHelper.startPage(dto.getPageNum(),dto.getPageSize());
         Wrapper<${entityName}> params = Wrappers.<${entityName}>lambdaQuery()
                 //wh-todo
@@ -34,13 +34,12 @@ public class ${entityName}ServiceImpl implements ${entityName}Service  {
         return new PageInfo<>(list);
     }
 
-    ResultsVo<?> save(${entityName} ${instanceName}){
+    @Override
+    public ResultsVo<?> save(${entityName} ${instanceName}){
         if(${instanceName}.getId() != null){
             return update(${instanceName});
         }
-        ${instanceName}.setStatus(0);
-        ${instanceName}.setIsDel(0);
-        ${instanceName}.setCreateTime(new Date());
+        //wh-todo
         ${instanceName}Mapper.insert(${instanceName});
         return ResultsVo.success();
     }
@@ -53,7 +52,8 @@ public class ${entityName}ServiceImpl implements ${entityName}Service  {
         return ResultsVo.success();
     }
 
-    ResultsVo<?> updateStatus(${entityName} ${instanceName}){
+    @Override
+    public ResultsVo<?> updateStatus(${entityName} ${instanceName}){
         ${entityName} ${instanceName}Db = queryById(${instanceName}.getId());
         Assert.notNull(${instanceName}Db,"数据不存在");
         //wh-todo
@@ -61,15 +61,17 @@ public class ${entityName}ServiceImpl implements ${entityName}Service  {
         return ResultsVo.success();
     }
 
-    ResultsVo<?> deleteById(Integer id){
-        ${entityName} ${instanceName}Db = queryById(${instanceName}.getId());
+    @Override
+    public ResultsVo<?> deleteById(Integer id){
+        ${entityName} ${instanceName}Db = queryById(id);
         Assert.notNull(${instanceName}Db,"数据不存在");
         //wh-todo 逻辑删除或物理删除
         ${instanceName}Mapper.deleteById(id);
         return ResultsVo.success();
     }
 
-    ${entityName} queryById(Integer id){
+    @Override
+    public ${entityName} queryById(Integer id){
         ${entityName} ${instanceName} = ${instanceName}Mapper.selectById(id);
         return ${instanceName};
     }
