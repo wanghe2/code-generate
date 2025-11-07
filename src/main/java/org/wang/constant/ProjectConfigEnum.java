@@ -4,9 +4,9 @@ public enum ProjectConfigEnum {
 
     默认("0","org.wang","entity","ResultsVo","ResultsVo"),
 
-    活动平台后台管理("1","","","","")
+    活动平台后台管理("1","com.xdf.activity","entity","ResultsVo","ResultsVo"),
 
-    ;
+    活动平台小程序("2","com.xdf.activityapi","pojo","ResultVo","ResultVo");
 
     ProjectConfigEnum(String prjCode,String rootPackagePath,String entityPath,String resultVoPath,String resultVoName){
         this.prjCode = prjCode;
