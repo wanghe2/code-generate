@@ -335,3 +335,42 @@ input:focus {
     color: #666;
     font-size: 0.9rem;
 }
+
+
+.project-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+.project-default {
+    background-color: #e0e0e0;
+    color: #555;
+}
+
+.project-backend {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}
+
+.project-miniprogram {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #6a11cb;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+}

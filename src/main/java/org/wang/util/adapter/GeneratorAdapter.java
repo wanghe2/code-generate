@@ -20,7 +20,7 @@ public class GeneratorAdapter {
 
     private static String templateFileBasePath = "/sample/";
 
-    private String rootPackage = "org.wang";
+    public static String fileSaveBaseFolder = "outFile";
 
     /**
      * 获取模版文件的路径 ，在resources/templates/sample下
@@ -39,12 +39,8 @@ public class GeneratorAdapter {
      */
     public String getOutFilePath(DataTable table, String templateType) {
         TemplateTypeEnum typeEnum = TemplateTypeEnum.getByType(templateType);
-        //项目所在根路径
-        String currentRelativePath = System.getProperty("user.dir");
-        //指定路径 ，根据业务划分
-        Path baseFolder = Paths.get(currentRelativePath,"outFile", table.getBaseFolder());
         //具体文件夹路径
-        String detailFolder = baseFolder + "/" + typeEnum.getFileFolder();
+        String detailFolder = Paths.get(getOutFileBasePath(),table.getBaseFolder(),templateType).toString();
         File folderFile = new File(detailFolder);
         if(!folderFile.exists()){
             //逐层创建
@@ -57,6 +53,17 @@ public class GeneratorAdapter {
     }
 
     /**
+     * 获取代码文件存放的顶级目录
+     */
+    public String getOutFileBasePath() {
+        //项目所在根路径
+        String currentRelativePath = System.getProperty("user.dir");
+        //指定路径 ，根据业务划分
+        Path baseFolder = Paths.get(currentRelativePath,fileSaveBaseFolder);
+        return baseFolder.toString();
+    }
+
+    /**
      * 填充数据模型
      * @param dataTable
      * @return
@@ -65,8 +72,6 @@ public class GeneratorAdapter {
         Map<String,Object> dataModel = new HashMap<>();
         //项目配置
         dataModel.put("projectConfig",projectConfigEnum);
-        //根路径
-        dataModel.put("rootPath",rootPackage);
         //业务路径
         dataModel.put("baseFolder",dataTable.getBaseFolder());
         //表名
@@ -89,4 +94,6 @@ public class GeneratorAdapter {
         dataModel.put("impClassList",classPathSet);
         return dataModel;
     }
+
+
 }

@@ -4,12 +4,17 @@ import freemarker.template.Configuration;
 import freemarker.template.Template;
 import freemarker.template.TemplateException;
 import org.junit.jupiter.api.Test;
+import org.wang.util.adapter.GeneratorAdapter;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class CodeTest {
@@ -34,6 +39,4 @@ public class CodeTest {
         template.process(dataModel, out);
         out.close();
     }
-
-
 }
