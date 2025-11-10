@@ -1,14 +1,15 @@
-package org.wang.service.impl;
+package org.wang.service.generate.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.wang.constant.ProjectConfigEnum;
 import org.wang.constant.TemplateTypeEnum;
+import org.wang.entity.ResultsVo;
 import org.wang.entity.generate.dto.GenerateParamDto;
 import org.wang.entity.generate.DataTable;
 import org.wang.entity.generate.TableField;
-import org.wang.service.CodeGenerateService;
-import org.wang.service.DataTableHandler;
+import org.wang.service.generate.CodeGenerateService;
+import org.wang.service.generate.DataTableHandler;
 import org.wang.util.FreeMarkerUtil;
 
 import java.util.List;
@@ -22,10 +23,10 @@ public class CodeGenerateServiceImpl implements CodeGenerateService {
     @Autowired
     private FreeMarkerUtil freeMarkerUtil;
 
-    public String generateCodeFile(GenerateParamDto dto){
+    public ResultsVo<?> generateCodeFile(GenerateParamDto dto){
         DataTable table = dataTableHandler.parseTableInfo(dto.getTableName(),dto.getEntityNameNotNull());
         if(table == null){
-            return "执行失败：未查询到数据表";
+            return ResultsVo.fail("未查询到数据表");
         }
         mappingEntityByTable(table,dto);
         Boolean isSuccess = true;
@@ -37,7 +38,7 @@ public class CodeGenerateServiceImpl implements CodeGenerateService {
                 isSuccess = false;
             }
         }
-        return isSuccess? "执行成功" : "执行失败";
+        return isSuccess? ResultsVo.success() : ResultsVo.fail("执行失败");
     }
 
     /**

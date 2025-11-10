@@ -2,11 +2,10 @@ package org.wang.controller.api;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.StringUtils;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.wang.entity.ResultsVo;
 import org.wang.entity.generate.dto.GenerateParamDto;
-import org.wang.service.CodeGenerateService;
+import org.wang.service.generate.CodeGenerateService;
 
 @RestController
 @RequestMapping("/generate")
@@ -15,12 +14,12 @@ public class GeneratorController {
     @Autowired
     private CodeGenerateService codeGenerateService;
 
-    @GetMapping("generateController")
-    public String generateController(GenerateParamDto params){
+    @PostMapping("generateCode")
+    public ResultsVo<?> generateCode(@RequestBody GenerateParamDto params){
         if(!StringUtils.hasText(params.getTableName())){
-            return "表名称为空";
+            return ResultsVo.fail("表名为空");
         }
-        String isSuccess = codeGenerateService.generateCodeFile(params);
-        return isSuccess;
+        ResultsVo<?> res = codeGenerateService.generateCodeFile(params);
+        return res;
     }
 }

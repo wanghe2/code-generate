@@ -1,4 +1,4 @@
-package org.wang.service;
+package org.wang.service.generate;
 
 import com.zaxxer.hikari.HikariDataSource;
 import jakarta.annotation.Resource;
